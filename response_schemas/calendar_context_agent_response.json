@@ -1,0 +1,24 @@
+{
+  "agent_name": "Calendar Context Agent",
+  "agent_id": "6999a69788f9f4bb6b8e22c1",
+  "description": "Extracts project timelines, milestones, and deadlines from Google Calendar events",
+  "agent_type": "json",
+  "accessor": "result",
+  "auto_generated": true,
+  "response_schema": {
+    "project_milestones": "string",
+    "upcoming_deadlines": "string",
+    "meeting_schedule": "string",
+    "key_dates": "string",
+    "timeline_summary": "string",
+    "urgent_items": "string"
+  },
+  "example_response": {
+    "project_milestones": "sample string",
+    "upcoming_deadlines": "sample string",
+    "meeting_schedule": "sample string",
+    "key_dates": "sample string",
+    "timeline_summary": "sample string",
+    "urgent_items": "sample string"
+  }
+}

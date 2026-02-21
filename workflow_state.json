@@ -1,0 +1,77 @@
+{
+  "app_name": "ProposalForge",
+  "agents": {
+    "Email Context Agent": {
+      "agent_id": "6999a6967516db2737c62026",
+      "type": "sub-agent",
+      "model": "gpt-4.1",
+      "provider": "openai",
+      "tools": ["GMAIL_FETCH_EMAILS", "GMAIL_FETCH_MESSAGE_BY_THREAD_ID", "GMAIL_LIST_THREADS"],
+      "file_output": false,
+      "image_output": false,
+      "voice": false,
+      "response_schema": "response_schemas/email_context_agent_response.json"
+    },
+    "Calendar Context Agent": {
+      "agent_id": "6999a69788f9f4bb6b8e22c1",
+      "type": "sub-agent",
+      "model": "gpt-4.1",
+      "provider": "openai",
+      "tools": ["GOOGLECALENDAR_FIND_EVENT", "GOOGLECALENDAR_LIST_EVENTS", "GOOGLECALENDAR_LIST_CALENDARS"],
+      "file_output": false,
+      "image_output": false,
+      "voice": false,
+      "response_schema": "response_schemas/calendar_context_agent_response.json"
+    },
+    "Proposal Writer Agent": {
+      "agent_id": "6999a67a3932d6fc00e7dac6",
+      "type": "sub-agent",
+      "model": "gpt-4.1",
+      "provider": "openai",
+      "tools": [],
+      "file_output": true,
+      "image_output": false,
+      "voice": false,
+      "response_schema": "response_schemas/proposal_writer_agent_response.json"
+    },
+    "Proposal Orchestrator": {
+      "agent_id": "6999a6b33932d6fc00e7dad6",
+      "type": "manager",
+      "model": "gpt-4.1",
+      "provider": "openai",
+      "tools": [],
+      "managed_agents": [
+        "6999a6967516db2737c62026",
+        "6999a69788f9f4bb6b8e22c1",
+        "6999a67a3932d6fc00e7dac6"
+      ],
+      "file_output": true,
+      "image_output": false,
+      "voice": false,
+      "response_schema": "response_schemas/proposal_orchestrator_response.json"
+    },
+    "Proposal Delivery Agent": {
+      "agent_id": "6999a6b37516db2737c6203e",
+      "type": "independent",
+      "model": "gpt-4.1",
+      "provider": "openai",
+      "tools": ["GMAIL_SEND_EMAIL"],
+      "file_output": false,
+      "image_output": false,
+      "voice": false,
+      "response_schema": "response_schemas/proposal_delivery_agent_response.json"
+    }
+  },
+  "workflow": {
+    "pattern": "manager-subagent + independent",
+    "manager_agent_id": "6999a6b33932d6fc00e7dad6",
+    "sub_agent_ids": [
+      "6999a6967516db2737c62026",
+      "6999a69788f9f4bb6b8e22c1",
+      "6999a67a3932d6fc00e7dac6"
+    ],
+    "independent_agent_ids": [
+      "6999a6b37516db2737c6203e"
+    ]
+  }
+}

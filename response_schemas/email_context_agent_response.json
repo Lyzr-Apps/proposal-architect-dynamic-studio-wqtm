@@ -1,0 +1,28 @@
+{
+  "agent_name": "Email Context Agent",
+  "agent_id": "6999a6967516db2737c62026",
+  "description": "Fetches and analyzes relevant email threads — client communications, stakeholder info, and previous proposal versions from Gmail",
+  "agent_type": "json",
+  "accessor": "result",
+  "auto_generated": true,
+  "response_schema": {
+    "client_background": "string",
+    "key_requirements": "string",
+    "stakeholder_map": "string",
+    "budget_context": "string",
+    "technical_notes": "string",
+    "previous_proposals": "string",
+    "email_summary": "string",
+    "source_threads": "string"
+  },
+  "example_response": {
+    "client_background": "sample string",
+    "key_requirements": "sample string",
+    "stakeholder_map": "sample string",
+    "budget_context": "sample string",
+    "technical_notes": "sample string",
+    "previous_proposals": "sample string",
+    "email_summary": "sample string",
+    "source_threads": "sample string"
+  }
+}

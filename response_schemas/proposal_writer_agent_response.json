@@ -1,0 +1,36 @@
+{
+  "agent_name": "Proposal Writer Agent",
+  "agent_id": "6999a67a3932d6fc00e7dac6",
+  "description": "Generates a complete structured proposal (executive summary, technical architecture, pricing breakdown, timeline) using gathered context and the selected template",
+  "agent_type": "json",
+  "accessor": "result",
+  "auto_generated": true,
+  "response_schema": {
+    "executive_summary": "string",
+    "technical_architecture": "string",
+    "pricing_breakdown": "string",
+    "timeline": "string",
+    "assumptions": "string",
+    "next_steps": "string",
+    "proposal_title": "string",
+    "client_name": "string"
+  },
+  "example_response": {
+    "executive_summary": "sample string",
+    "technical_architecture": "sample string",
+    "pricing_breakdown": "sample string",
+    "timeline": "sample string",
+    "assumptions": "sample string",
+    "next_steps": "sample string",
+    "proposal_title": "sample string",
+    "client_name": "sample string"
+  },
+  "has_module_outputs": true,
+  "module_outputs_example": {
+    "artifact_files": [
+      {
+        "file_url": "https://example.com/file.pdf"
+      }
+    ]
+  }
+}
